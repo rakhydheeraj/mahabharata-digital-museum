@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as FamilyTreeRouteImport } from './routes/family-tree'
+import { Route as FavoritesRouteImport } from './routes/favorites'
+import { Route as GitaRouteImport } from './routes/gita'
+import { Route as KingdomsRouteImport } from './routes/kingdoms'
+import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as WarRouteImport } from './routes/war'
+import { Route as WeaponsRouteImport } from './routes/weapons'
+import { Route as CharactersIndexRouteImport } from './routes/characters.index'
+import { Route as CharactersSlugRouteImport } from './routes/characters.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FamilyTreeRoute = FamilyTreeRouteImport.update({
+  id: '/family-tree',
+  path: '/family-tree',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavoritesRoute = FavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GitaRoute = GitaRouteImport.update({
+  id: '/gita',
+  path: '/gita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KingdomsRoute = KingdomsRouteImport.update({
+  id: '/kingdoms',
+  path: '/kingdoms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WarRoute = WarRouteImport.update({
+  id: '/war',
+  path: '/war',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeaponsRoute = WeaponsRouteImport.update({
+  id: '/weapons',
+  path: '/weapons',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersIndexRoute = CharactersIndexRouteImport.update({
+  id: '/characters/',
+  path: '/characters/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersSlugRoute = CharactersSlugRouteImport.update({
+  id: '/characters/$slug',
+  path: '/characters/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/family-tree': typeof FamilyTreeRoute
+  '/favorites': typeof FavoritesRoute
+  '/gita': typeof GitaRoute
+  '/kingdoms': typeof KingdomsRoute
+  '/stories': typeof StoriesRoute
+  '/war': typeof WarRoute
+  '/weapons': typeof WeaponsRoute
+  '/characters/$slug': typeof CharactersSlugRoute
+  '/characters/': typeof CharactersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/family-tree': typeof FamilyTreeRoute
+  '/favorites': typeof FavoritesRoute
+  '/gita': typeof GitaRoute
+  '/kingdoms': typeof KingdomsRoute
+  '/stories': typeof StoriesRoute
+  '/war': typeof WarRoute
+  '/weapons': typeof WeaponsRoute
+  '/characters/$slug': typeof CharactersSlugRoute
+  '/characters': typeof CharactersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/family-tree': typeof FamilyTreeRoute
+  '/favorites': typeof FavoritesRoute
+  '/gita': typeof GitaRoute
+  '/kingdoms': typeof KingdomsRoute
+  '/stories': typeof StoriesRoute
+  '/war': typeof WarRoute
+  '/weapons': typeof WeaponsRoute
+  '/characters/$slug': typeof CharactersSlugRoute
+  '/characters/': typeof CharactersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/compare'
+    | '/family-tree'
+    | '/favorites'
+    | '/gita'
+    | '/kingdoms'
+    | '/stories'
+    | '/war'
+    | '/weapons'
+    | '/characters/$slug'
+    | '/characters/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/compare'
+    | '/family-tree'
+    | '/favorites'
+    | '/gita'
+    | '/kingdoms'
+    | '/stories'
+    | '/war'
+    | '/weapons'
+    | '/characters/$slug'
+    | '/characters'
+  id:
+    | '__root__'
+    | '/'
+    | '/compare'
+    | '/family-tree'
+    | '/favorites'
+    | '/gita'
+    | '/kingdoms'
+    | '/stories'
+    | '/war'
+    | '/weapons'
+    | '/characters/$slug'
+    | '/characters/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompareRoute: typeof CompareRoute
+  FamilyTreeRoute: typeof FamilyTreeRoute
+  FavoritesRoute: typeof FavoritesRoute
+  GitaRoute: typeof GitaRoute
+  KingdomsRoute: typeof KingdomsRoute
+  StoriesRoute: typeof StoriesRoute
+  WarRoute: typeof WarRoute
+  WeaponsRoute: typeof WeaponsRoute
+  CharactersSlugRoute: typeof CharactersSlugRoute
+  CharactersIndexRoute: typeof CharactersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family-tree': {
+      id: '/family-tree'
+      path: '/family-tree'
+      fullPath: '/family-tree'
+      preLoaderRoute: typeof FamilyTreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favorites': {
+      id: '/favorites'
+      path: '/favorites'
+      fullPath: '/favorites'
+      preLoaderRoute: typeof FavoritesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gita': {
+      id: '/gita'
+      path: '/gita'
+      fullPath: '/gita'
+      preLoaderRoute: typeof GitaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kingdoms': {
+      id: '/kingdoms'
+      path: '/kingdoms'
+      fullPath: '/kingdoms'
+      preLoaderRoute: typeof KingdomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/war': {
+      id: '/war'
+      path: '/war'
+      fullPath: '/war'
+      preLoaderRoute: typeof WarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weapons': {
+      id: '/weapons'
+      path: '/weapons'
+      fullPath: '/weapons'
+      preLoaderRoute: typeof WeaponsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters/': {
+      id: '/characters/'
+      path: '/characters'
+      fullPath: '/characters/'
+      preLoaderRoute: typeof CharactersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters/$slug': {
+      id: '/characters/$slug'
+      path: '/characters/$slug'
+      fullPath: '/characters/$slug'
+      preLoaderRoute: typeof CharactersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompareRoute: CompareRoute,
+  FamilyTreeRoute: FamilyTreeRoute,
+  FavoritesRoute: FavoritesRoute,
+  GitaRoute: GitaRoute,
+  KingdomsRoute: KingdomsRoute,
+  StoriesRoute: StoriesRoute,
+  WarRoute: WarRoute,
+  WeaponsRoute: WeaponsRoute,
+  CharactersSlugRoute: CharactersSlugRoute,
+  CharactersIndexRoute: CharactersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -44,6 +44,7 @@
   --color-maroon: var(--maroon);
   --color-maroon-foreground: var(--maroon-foreground);
   --color-surface: var(--surface);
+  --color-gold-bright: var(--gold-bright);
   --color-scrim: var(--scrim);
   --color-on-scrim: var(--on-scrim);
   --color-on-scrim-muted: var(--on-scrim-muted);
@@ -97,6 +98,8 @@
   --scrim: oklch(0.13 0.025 25);
   --on-scrim: oklch(0.95 0.03 88);
   --on-scrim-muted: oklch(0.82 0.05 85);
+  --gold-bright: oklch(0.82 0.115 86);
+  --gradient-gold-bright: linear-gradient(135deg, oklch(0.68 0.11 74), oklch(0.92 0.1 92) 50%, oklch(0.68 0.11 74));
   --gradient-gold: linear-gradient(135deg, oklch(0.42 0.09 60), oklch(0.6 0.12 78) 50%, oklch(0.42 0.09 60));
   --gradient-ember: radial-gradient(ellipse at top, oklch(0.36 0.125 20 / 12%), transparent 60%);
   --shadow-card: 0 18px 40px -22px oklch(0.24 0.045 30 / 45%);
@@ -176,6 +179,13 @@
 
 @utility text-gold-gradient {
   background-image: var(--gradient-gold);
+  background-size: 200% auto;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gold-bright-gradient {
+  background-image: var(--gradient-gold-bright);
   background-size: 200% auto;
   background-clip: text;
   color: transparent;
